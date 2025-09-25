@@ -33,12 +33,11 @@ El sistema trabaja con **3 entradas (sensores)** y **4 salidas**.
 
 | B1 | B2 | B3 | Start | Error | H1 | H2 | H3 | H4 | Comportamiento esperado |
 |----|----|----|-------|-------|----|----|----|----|-------------------------|
-| 0  | 0  | 0  | 1     | 0     | 0  | 0  | 0  | 1  | Tanque vacío, bomba encendida |
-| 1  | 0  | 0  | 1     | 0     | 1  | 0  | 0  | 1  | Nivel bajo detectado |
-| 1  | 1  | 0  | 1     | 0     | 1  | 1  | 0  | 0  | Nivel medio, bomba apagada |
-| 1  | 1  | 1  | 1     | 0     | 1  | 1  | 1  | 0  | Nivel alto, bomba apagada |
-| *X*| *X*| *X*| 0     | 0     | 0  | 0  | 0  | 0  | Sistema apagado manualmente |
-| *X*| *X*| *X*| 1     | 1     | 0  | 0  | 0  | 0  | Error → Sistema detenido |
+| 0  | 0  | 0  | 1     | 0     | 0  | 0  | 0  | 1  | Tanque vacío |
+| 1  | 0  | 0  | 1     | 0     | 0  | 1  | 0  | 0  | Nivel bajo detectado |
+| 1  | 1  | 0  | 1     | 0     | 1  | 0  | 0  | 0  | Nivel correcto |
+| 1  | 1  | 1  | 1     | 0     | 0  | 0  | 1  | 0  | Nivel alto |
+| *X*| *X*| *X*| 0     | 1     | 0  | 0  | 0  | 0  | Sistema apagado |
 
 ---
 
