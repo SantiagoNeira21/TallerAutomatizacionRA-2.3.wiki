@@ -71,7 +71,7 @@ El diagrama final incluye:
 - Indicadores visuales (`H1`, `H2`, `H3`) según el estado de los sensores.  
 
 **Diagrama Ladder en CODESYS:**  
-![Diagrama Ladder CODESYS](imagen1)  
+![imagen1](https://user-images.githubusercontent.com/123456789/imagen1.png)
 
 ### 2. Visualización HMI en CODESYS
 Se diseñó una interfaz HMI sencilla pero representativa:  
