@@ -37,7 +37,8 @@ El sistema trabaja con **3 entradas (sensores)** y **4 salidas**.
 | 1  | 0  | 0  | 1     | 0     | 0  | 1  | 0  | 0  | Nivel bajo detectado |
 | 1  | 1  | 0  | 1     | 0     | 1  | 0  | 0  | 0  | Nivel correcto |
 | 1  | 1  | 1  | 1     | 0     | 0  | 0  | 1  | 0  | Nivel alto |
-| *X*| *X*| *X*| 0     | 1     | 0  | 0  | 0  | 0  | Sistema apagado |
+| *X*| *X*| *X*| 0     | 0     | 0  | 0  | 0  | 0  | Sistema apagado |
+| *X*| *X*| *X*| *X*   | 1     | 0  | 0  | 0  | 0  | Sistema apagado por error|
 
 ---
 
