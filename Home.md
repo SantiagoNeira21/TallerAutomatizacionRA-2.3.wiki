@@ -16,7 +16,7 @@ Este documento recopila la lógica de diseño, la tabla de verdad, los diagramas
 ## Objetivos
 
 ### Objetivo general
-Diseñar, implementar y validar un sistema de control basado en lógica ladder para el monitoreo de niveles en un tanque químico, utilizando entornos de simulación (CODESYS) y hardware real (OPENPLC + Arduino).
+Diseñar, implementar y validar un sistema de control basado en lógica ladder para el monitoreo de niveles en un tanque, utilizando entornos de simulación (CODESYS) y hardware real (OPENPLC + Arduino).
 
 ### Objetivos específicos
 - Analizar los requerimientos del sistema y traducirlos en una **tabla de verdad** que represente todos los posibles estados.  
@@ -67,7 +67,7 @@ Con base en esta, se plantearon varias **iteraciones de diagramas ladder** hasta
 El diagrama final incluye:  
 - Lógica de arranque y apagado con la variable `Start`.  
 - Condiciones de seguridad con la variable `Error`.  
-- Encendido/apagado automático de la bomba (`H4`) en función del nivel detectado.  
+- Encendido del (`H4`) vacio en función del nivel detectado.  
 - Indicadores visuales (`H1`, `H2`, `H3`) según el estado de los sensores.  
 
 **Diagrama Ladder en CODESYS:**  
@@ -76,7 +76,7 @@ El diagrama final incluye:
 ### 2. Visualización HMI en CODESYS
 Se diseñó una interfaz HMI sencilla pero representativa:  
 - Interruptores que simulan los sensores de nivel.  
-- LEDs que indican los niveles y el estado de la bomba.  
+- LEDs que indican los niveles y el estado del nivel.  
 - Un botón de inicio que controla la activación del sistema.  
 
 Esta HMI permitió validar de manera visual la lógica implementada en el ladder.  
@@ -102,7 +102,7 @@ Se migró el diagrama de CODESYS a la plataforma de OPENPLC. El resultado fue un
 ---
 
 ## Conclusiones
-- Se cumplió el objetivo principal de diseñar y validar un sistema de control automático basado en lógica ladder para un tanque químico.  
+- Se cumplió el objetivo principal de diseñar y validar un sistema de control automático basado en lógica ladder para un tanque.  
 - La **tabla de verdad** fue clave para estructurar las condiciones lógicas y asegurar que cada combinación de entradas produjera la salida adecuada.  
 - El uso de **CODESYS** permitió un diseño iterativo, depuración de errores y la construcción de una **HMI interactiva**.  
 - La validación en **OPENPLC con Arduino** demostró la posibilidad de trasladar soluciones de software a hardware, adaptando las limitaciones (caso de la salida `H5`).  
@@ -112,6 +112,5 @@ Se migró el diagrama de CODESYS a la plataforma de OPENPLC. El resultado fue un
 ---
 
 ## Referencias
-- Documentación oficial de **CODESYS**: [https://www.codesys.com](https://www.codesys.com)  
 - Documentación de **OPENPLC**: [https://www.openplcproject.com](https://www.openplcproject.com)  
 - Material guía de la práctica (RA2.3.pdf).  
