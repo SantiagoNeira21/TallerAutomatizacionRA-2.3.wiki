@@ -71,7 +71,7 @@ El diagrama final incluye:
 - Indicadores visuales (`H1`, `H2`, `H3`) según el estado de los sensores.  
 
 **Diagrama Ladder en CODESYS:**  
-![Diagrama Ladder CODESYS](https://github.com/SantiagoNeira21/TallerAutomatizacionRA-2.3/blob/d574eb4f7c2938fa3ef4174c0216266562f26650/images/image1.png?raw=true)
+![Diagrama Ladder CODESYS](https://github.com/SantiagoNeira21/TallerAutomatizacionRA-2.3/blob/d574eb4f7c2938fa3ef4174c0216266562f26650/images/image2.png?raw=true)
 
 ### 2. Visualización HMI en CODESYS
 Se diseñó una interfaz HMI sencilla pero representativa:  
@@ -82,7 +82,7 @@ Se diseñó una interfaz HMI sencilla pero representativa:
 Esta HMI permitió validar de manera visual la lógica implementada en el ladder.  
 
 **Visualización HMI en CODESYS:**  
-![Visualización HMI](imagen2)  
+![Diagrama Ladder CODESYS](https://github.com/SantiagoNeira21/TallerAutomatizacionRA-2.3/blob/d574eb4f7c2938fa3ef4174c0216266562f26650/images/image1.png?raw=true)
 
 ### 3. Validación en OPENPLC
 Para llevar el proyecto al mundo real se utilizó **OPENPLC**, configurando un **Arduino** como PLC experimental.  
@@ -91,13 +91,13 @@ Para llevar el proyecto al mundo real se utilizó **OPENPLC**, configurando un *
 Se declararon las entradas y salidas de acuerdo con las limitaciones del hardware. La salida `H5` (error) se omitió en el Arduino, reemplazándola por una lógica de reinicio con `Start`.  
 
 **Asignación de variables en OPENPLC:**  
-![Variables en OPENPLC](imagen3)  
+![Diagrama Ladder CODESYS](https://github.com/SantiagoNeira21/TallerAutomatizacionRA-2.3/blob/d574eb4f7c2938fa3ef4174c0216266562f26650/images/image3.png?raw=true)
 
 #### Replicación del diagrama ladder  
 Se migró el diagrama de CODESYS a la plataforma de OPENPLC. El resultado fue un esquema funcionalmente equivalente, preparado para su ejecución en el microcontrolador.  
 
 **Diagrama Ladder en OPENPLC:**  
-![Diagrama Ladder en OPENPLC](imagen4)  
+![Diagrama Ladder CODESYS](https://github.com/SantiagoNeira21/TallerAutomatizacionRA-2.3/blob/d574eb4f7c2938fa3ef4174c0216266562f26650/images/image4.png?raw=true)
 
 ---
 
