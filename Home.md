@@ -33,18 +33,18 @@ El sistema trabaja con **3 entradas principales (sensores)**, un botón de arran
 
 ### Entradas (Inputs)  
 - `B1`: Sensor de nivel bajo  
-- `B2`: Sensor de nivel medio  
+- `B2`: Sensor de nivel correcto
 - `B3`: Sensor de nivel alto  
 - `Start`: Botón de inicio (booleano)  
 - `Error`: Variable de error (booleano)  
 - `Rele`: Relé de control (booleano)  
 
 ### Salidas (Outputs)  
-- `H1`: Indicador de nivel bajo  
-- `H2`: Indicador de nivel medio  
+- `H2`: Indicador de nivel bajo  
+- `H1`: Indicador de nivel medio  
 - `H3`: Indicador de nivel alto  
-- `H4`: Bomba/Salida de control  
-- `H5`: Indicador de error (no disponible en Arduino, se simula apagando el sistema con `Start`)  
+- `H4`: Indicador de nivel vacio 
+- `H5`: Indicador de error (Para este caso, no usamos la salida H5 por una limiacion de salidas del arduino UNO, asi que para simular el error, el sistema se apaga).
 
 ### Lógica del sistema  
 | B1 | B2 | B3 | Start | Error | H1 | H2 | H3 | H4 | Comportamiento esperado |
