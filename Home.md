@@ -1,36 +1,52 @@
 # Informe de Práctica: Diseño de Diagrama Ladder y Validación en CODESYS & OPENPLC
 
 ## Introducción
-El presente informe tiene como objetivo documentar el diseño, implementación y validación de un sistema de control automático utilizando **CODESYS** y **OPENPLC**, orientado a la supervisión de niveles en un tanque químico mediante lógica combinacional.  
-El trabajo se centra en la creación de un **diagrama ladder**, la simulación de un **HMI (Human-Machine Interface)** y la posterior validación en hardware real mediante **Arduino**.
+En la industria moderna, la **automatización y el control de procesos** desempeñan un papel fundamental para garantizar eficiencia, seguridad y reducción de errores humanos.  
+El presente informe documenta el diseño, implementación y validación de un sistema de control automático utilizando **CODESYS** y **OPENPLC**, orientado a la supervisión de niveles en un tanque químico mediante lógica combinacional.  
+
+La práctica se desarrolló en tres fases:  
+1. Diseño del **diagrama ladder** y simulación en CODESYS.  
+2. Creación de una interfaz **HMI (Human-Machine Interface)** que representa sensores y actuadores.  
+3. Validación del sistema en hardware real utilizando **OPENPLC** con un microcontrolador Arduino como PLC.  
+
+Este documento recopila la lógica de diseño, la tabla de verdad, los diagramas, la configuración de variables y los resultados de las pruebas, en un formato de **Wiki** para su consulta académica y técnica.
 
 ---
 
 ## Objetivos
-- Diseñar un diagrama ladder funcional para el control y monitoreo de niveles de un tanque químico.  
-- Implementar una interfaz HMI en **CODESYS** para simular sensores, interruptores y salidas.  
-- Validar el sistema en **OPENPLC** con hardware real (Arduino).  
-- Documentar el proceso de diseño, pruebas y resultados en formato **Wiki**.  
+
+### Objetivo general
+Diseñar, implementar y validar un sistema de control basado en lógica ladder para el monitoreo de niveles en un tanque químico, utilizando entornos de simulación (CODESYS) y hardware real (OPENPLC + Arduino).
+
+### Objetivos específicos
+- Analizar los requerimientos del sistema y traducirlos en una **tabla de verdad** que represente todos los posibles estados.  
+- Diseñar un **diagrama ladder** en CODESYS que implemente la lógica definida.  
+- Construir una **interfaz HMI** en CODESYS para visualizar el comportamiento del sistema con sensores e indicadores.  
+- Configurar las **variables de entrada y salida** en OPENPLC para trasladar la lógica a un microcontrolador Arduino.  
+- Probar el funcionamiento del sistema en simulación y en hardware, identificando limitaciones y proponiendo soluciones.  
+- Documentar de manera detallada todo el proceso de diseño e implementación, en un formato que pueda ser consultado y reutilizado.  
 
 ---
 
 ## Tabla de verdad del sistema
-El sistema trabaja con **3 entradas (sensores)** y **4 salidas**.  
-- **Entradas (Inputs):**  
-  - `B1`: Sensor de nivel bajo  
-  - `B2`: Sensor de nivel medio  
-  - `B3`: Sensor de nivel alto  
-  - `Start`: Botón de inicio (booleano)  
-  - `Error`: Variable de error (booleano)  
-  - `Rele`: Relé de control (booleano)  
+El sistema trabaja con **3 entradas principales (sensores)**, un botón de arranque y variables auxiliares, que definen 4 salidas (más una de error no implementada en Arduino).  
 
-- **Salidas (Outputs):**  
-  - `H1`: Indicador de nivel bajo  
-  - `H2`: Indicador de nivel medio  
-  - `H3`: Indicador de nivel alto  
-  - `H4`: Bomba/Salida de control  
-  - `H5`: Error (no disponible en Arduino, se simula apagando el sistema con `Start`)  
+### Entradas (Inputs)  
+- `B1`: Sensor de nivel bajo  
+- `B2`: Sensor de nivel medio  
+- `B3`: Sensor de nivel alto  
+- `Start`: Botón de inicio (booleano)  
+- `Error`: Variable de error (booleano)  
+- `Rele`: Relé de control (booleano)  
 
+### Salidas (Outputs)  
+- `H1`: Indicador de nivel bajo  
+- `H2`: Indicador de nivel medio  
+- `H3`: Indicador de nivel alto  
+- `H4`: Bomba/Salida de control  
+- `H5`: Indicador de error (no disponible en Arduino, se simula apagando el sistema con `Start`)  
+
+### Lógica del sistema  
 | B1 | B2 | B3 | Start | Error | H1 | H2 | H3 | H4 | Comportamiento esperado |
 |----|----|----|-------|-------|----|----|----|----|-------------------------|
 | 0  | 0  | 0  | 1     | 0     | 0  | 0  | 0  | 1  | Tanque vacío |
@@ -45,29 +61,40 @@ El sistema trabaja con **3 entradas (sensores)** y **4 salidas**.
 ## Desarrollo
 
 ### 1. Diseño en CODESYS
-Se realizó la implementación del diagrama ladder de manera iterativa. Tras varios intentos, se obtuvo un diseño funcional que cumplió con los requisitos del control del tanque.  
+El proceso comenzó con la construcción de la tabla de verdad para identificar todas las condiciones del sistema.  
+Con base en esta, se plantearon varias **iteraciones de diagramas ladder** hasta lograr un diseño funcional.  
+
+El diagrama final incluye:  
+- Lógica de arranque y apagado con la variable `Start`.  
+- Condiciones de seguridad con la variable `Error`.  
+- Encendido/apagado automático de la bomba (`H4`) en función del nivel detectado.  
+- Indicadores visuales (`H1`, `H2`, `H3`) según el estado de los sensores.  
 
 **Diagrama Ladder en CODESYS:**  
 ![Diagrama Ladder CODESYS](imagen1)  
 
+### 2. Visualización HMI en CODESYS
+Se diseñó una interfaz HMI sencilla pero representativa:  
+- Interruptores que simulan los sensores de nivel.  
+- LEDs que indican los niveles y el estado de la bomba.  
+- Un botón de inicio que controla la activación del sistema.  
+
+Esta HMI permitió validar de manera visual la lógica implementada en el ladder.  
+
 **Visualización HMI en CODESYS:**  
-Se construyó una interfaz con interruptores (simulando sensores) y LEDs (simulando indicadores).  
 ![Visualización HMI](imagen2)  
 
----
+### 3. Validación en OPENPLC
+Para llevar el proyecto al mundo real se utilizó **OPENPLC**, configurando un **Arduino** como PLC experimental.  
 
-### 2. Validación en OPENPLC
-Para llevar la solución a hardware real se utilizó **OPENPLC**, configurando un Arduino como PLC de prueba.  
-
-1. Se definieron las variables de entrada/salida:  
-   - Inputs: `B1`, `B2`, `B3`, `Start`, `Error`, `Rele`.  
-   - Outputs: `H1`, `H2`, `H3`, `H4`.  
-   - La salida `H5` no fue implementada por limitaciones del Arduino.  
+#### Configuración de variables  
+Se declararon las entradas y salidas de acuerdo con las limitaciones del hardware. La salida `H5` (error) se omitió en el Arduino, reemplazándola por una lógica de reinicio con `Start`.  
 
 **Asignación de variables en OPENPLC:**  
 ![Variables en OPENPLC](imagen3)  
 
-2. Se replicó el diagrama ladder en la herramienta de programación de OPENPLC.  
+#### Replicación del diagrama ladder  
+Se migró el diagrama de CODESYS a la plataforma de OPENPLC. El resultado fue un esquema funcionalmente equivalente, preparado para su ejecución en el microcontrolador.  
 
 **Diagrama Ladder en OPENPLC:**  
 ![Diagrama Ladder en OPENPLC](imagen4)  
@@ -75,11 +102,12 @@ Para llevar la solución a hardware real se utilizó **OPENPLC**, configurando u
 ---
 
 ## Conclusiones
-- Se logró diseñar un sistema de control funcional para el monitoreo de niveles de un tanque químico, validado tanto en simulación (CODESYS) como en hardware (OPENPLC + Arduino).  
-- La tabla de verdad permitió definir la lógica del sistema antes de la implementación.  
-- El uso de CODESYS facilitó la creación de una HMI interactiva que simula sensores e indicadores.  
-- La validación en OPENPLC demostró la compatibilidad de la solución con hardware real, aunque con la limitación de no contar con la salida `H5`.  
-- En caso de error, se definió un mecanismo alternativo: apagar el sistema y requerir reinicio mediante la variable `Start`.  
+- Se cumplió el objetivo principal de diseñar y validar un sistema de control automático basado en lógica ladder para un tanque químico.  
+- La **tabla de verdad** fue clave para estructurar las condiciones lógicas y asegurar que cada combinación de entradas produjera la salida adecuada.  
+- El uso de **CODESYS** permitió un diseño iterativo, depuración de errores y la construcción de una **HMI interactiva**.  
+- La validación en **OPENPLC con Arduino** demostró la posibilidad de trasladar soluciones de software a hardware, adaptando las limitaciones (caso de la salida `H5`).  
+- Se evidenció la importancia de un mecanismo de manejo de errores: al no disponer de `H5`, se implementó la condición de reinicio mediante la variable `Start`.  
+- Este ejercicio refuerza la utilidad de la programación en **Ladder Diagram (LD)** como estándar en la automatización industrial y su aplicación en entornos de aprendizaje.  
 
 ---
 
